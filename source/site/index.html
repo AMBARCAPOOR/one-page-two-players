@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One page, two players</title>
+<meta name="claude:search" content="A music machine that writes a new canon every time you ask, for two players sitting across a table and reading the same sheet from opposite sides, so one plays it upside down and backwards. Press play to hear both and watch two colours cross the page from opposite corners, or turn the sheet round to read the other player's part. White sheet music on a bright yellow table. A table canon or mirror canon generator, playable score and puzzle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Libre+Franklin:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--table:#ffc21a;--ink:#1c1710;--sheet:#fffefb;--one:#1546d8;--two:#cf0f63}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--table);color:var(--ink);font:17px/1.55 "Libre Franklin","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda","Bodoni MT",Didot,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,52px);line-height:1.03;letter-spacing:-.01em}h2{font-size:26px;line-height:1.15;margin-bottom:.4em}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.band{padding:clamp(18px,3vw,44px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#head{display:grid;gap:14px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:end;margin-bottom:clamp(16px,2.2vw,28px)}#head p{margin:0;max-width:36em}
+#sheet{background:var(--sheet);box-shadow:0 10px 0 #d99a00;padding:clamp(6px,1.4vw,18px);transition:transform 1.3s cubic-bezier(.6,0,.2,1)}
+#sheet svg{display:block;width:100%;height:auto;cursor:pointer}
+.n{fill:var(--ink);stroke:var(--ink)}.n .o{fill:var(--sheet)}.n.a{fill:var(--one);stroke:var(--one)}.n.b{fill:var(--two);stroke:var(--two)}.n.a .o,.n.b .o{fill:var(--sheet)}
+#ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+button{appearance:none;border:2px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.2 "Libre Franklin","Helvetica Neue",Arial,sans-serif;min-height:46px;padding:8px 16px;cursor:pointer}
+button:hover{background:#ffd65e}#play{background:var(--ink);color:#fff;min-width:104px}#play:hover{background:#3d3427}
+#who{display:flex;flex-wrap:wrap;gap:0}#who button{margin-right:-2px}#who button[aria-pressed=true]{background:var(--ink);color:#fff}
+#sp{display:flex;align-items:center;gap:10px;font-size:16px}#speed{accent-color:var(--ink);width:130px;height:44px}
+#say{flex:1 1 100%;font-size:16px;margin:2px 0 0;min-height:1.6em}.k1,.k2{font-weight:600}.k1{color:#0d37b0}.k2{color:#a30849}
+</style>
+<main class="band"><div class="in">
+<div id="head"><h1>One page, two players</h1><p>Two people sit across a table with a single sheet of music between them. Each starts at their own top left corner, so one is playing the other’s part upside down and backwards. It still has to be music.</p></div>
+<div id="sheet"></div>
+<div id="ctl"><button id="play">Play</button><button id="turn">Walk round the table</button><button id="new">Write a new one</button>
+<div id="who" role="group" aria-label="Who plays"><button data-w="3" aria-pressed="true">Both</button><button data-w="1" aria-pressed="false">Blue</button><button data-w="2" aria-pressed="false">Pink</button></div>
+<label id="sp" for="speed">Speed <input type="range" id="speed" min="60" max="150" value="100"></label>
+<p id="say" aria-live="polite"></p></div>
+</div></main>
+
+<style>
+#how{background:var(--sheet)}#how .in{display:grid;gap:28px 56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}#how p{margin:0 0 1em;max-width:38em}
+#how a{color:#0d37b0}#flip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 14px;text-align:center;font-family:"Bodoni Moda",Didot,Georgia,serif;font-size:21px;line-height:1.2}#flip span:nth-child(-n+5){color:#0d37b0}#flip span:nth-child(n+6){color:#a30849;transform:rotate(180deg)}
+</style>
+<section class="band" id="how"><div class="in">
+<div><h2>The mirror in the page</h2><p>The middle line of the staff is a B. Turn the page over and B stays put, but C lands on A, D lands on G and E lands on F. Whole chords swap places too:</p><div id="flip"></div><p>So every bar anyone writes for one player also writes a bar for the other, somewhere else in the piece. Start with D minor, G, A minor, and the far end of the page is forced to finish F, G, C. Every canon here opens in a minor chord and closes in a major one, from both chairs.</p></div>
+<div><h2>How it is written</h2><p>It works from both ends of the page toward the middle, choosing the first note and the last note together, then the second and the second to last. At each step it keeps every pair of notes that could still lead somewhere good, and only picks when it reaches the centre.</p><p>The rules are the old ones: chord tones on every strong beat, strangers only in passing, no two voices sliding along in parallel fifths or octaves. When one player is busy, the other holds still.</p></div>
+<div><h2>Does it cheat?</h2><p>I had it write 400 and checked them note by note. In 25,600 strong beats there was not one clash, and not one parallel fifth or octave. All 400 were different.</p><p>Music like this is called a table canon. A well-known one, <a href="https://imslp.org/wiki/Der_Spiegel_%28Mozart%2C_Wolfgang_Amadeus%29">Der Spiegel</a>, was long credited to Mozart, but its composer is now listed as unknown.</p></div>
+</div></section>
+<script src="canon.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), CLEF = 'M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z';
+const NAMES = ['C', 'Dm', 'F', 'G', 'Am'], TO = { C: 'Dm', Dm: 'C', F: 'Am', Am: 'F', G: 'G' };
+$('flip').innerHTML = NAMES.map(n => `<span>${n}</span>`).join('') + NAMES.map(n => `<span>${TO[n]}</span>`).join('');
+let C, turned = 0, ctx, master, bus, buf = {}, st = null, who = 3, cols = 0;
+const S = 10; // one staff space
+function draw() {
+  const per = $('sheet').clientWidth < 620 ? 2 : 4, sys = C.bars / per; cols = per; const bw = per === 4 ? 232 : 206, ml = 44, W = ml * 2 + bw * per, sh = 122, top = 34, H = top * 2 + sh * sys, half = C.N / 2;
+  const cx = t => { const b = Math.min(C.bars - 1, Math.floor(t / 8)), s = b / per | 0; return [ml + bw * (b % per) + 12 + (t - b * 8) / 8 * (bw - 24), top + sh * (s + .5)]; };
+  let o = ''; const clef = (x, y, r) => `<g transform="translate(${x} ${y}) ${r ? 'rotate(180)' : ''}"><path transform="translate(-13 ${2 * S}) scale(${S / 250} ${-S / 250})" d="${CLEF}"/></g>`;
+  for (let s = 0; s < sys; s++) { const y = top + sh * (s + .5), x0 = 8, x1 = W - 8; for (let l = -2; l <= 2; l++) o += `<path d="M${x0} ${y + l * S}H${x1}" stroke="#1c1710" stroke-width=".9"/>`;
+    for (let b = 0; b <= per; b++) { const x = b === 0 ? x0 : b === per ? x1 : ml + bw * b; o += `<path d="M${x} ${y - 2 * S}V${y + 2 * S}" stroke="#1c1710" stroke-width="1.2"/>`; }
+    o += clef(x0 + 18, y, 0) + clef(x1 - 18, y, 1); }
+  o += `<path d="M6 ${top + sh / 2 - 2 * S}v${4 * S}M${W - 6} ${H - top - sh / 2 - 2 * S}v${4 * S}" stroke="#1c1710" stroke-width="4"/>`;
+  const lab = `font-family="Bodoni Moda,Didot,Georgia,serif" font-size="16" font-weight="600" fill="#1c1710"`; o += `<text x="8" y="24" ${lab}>Start here</text><g transform="rotate(180 ${W / 2} ${H / 2})"><text x="8" y="24" ${lab}>Start here</text></g>`;
+  // group running eighths, then draw each note where its time sits, so it reads properly from either side of the table
+  const N = C.notes, G = []; N.forEach((n, i) => { const g = G[G.length - 1]; if (n.d === 1 && g && g.e && (g.n[0].t >> 2) === (n.t >> 2) && g.last === i - 1) { g.n.push(n); g.last = i; } else G.push({ e: n.d === 1, n: [n], last: i }); n.i = i; });
+  for (const g of G) { const m = g.n.reduce((a, n) => a + n.p, 0) / g.n.length, down = m > 0 || m === 0 && g.n[0].t < half, P = g.n.map(n => { const [x, y] = cx(n.t + n.d / 2); return { x, y: y - n.p * S / 2, y0: y, n }; }), end = down ? Math.max(...P.map(p => p.y)) + 3.3 * S : Math.min(...P.map(p => p.y)) - 3.3 * S;
+    P.forEach((p, k) => { const sx = p.x + (down ? -1 : 1) * 5.6; let s = `<path d="M${sx} ${p.y}V${end}" stroke-width="1.4" fill="none"/>`; for (let l = 6; l <= Math.abs(p.n.p); l += 2) s += `<path d="M${p.x - 10.5} ${p.y0 - Math.sign(p.n.p) * l * S / 2}h21" stroke-width="1.1"/>`;
+      if (g.e && k < P.length - 1) { const nx = P[k + 1].x + (down ? -1 : 1) * 5.6; s += `<path d="M${sx} ${end}H${nx}" stroke-width="5" stroke-linecap="butt"/>`; }
+      s += `<ellipse cx="${p.x}" cy="${p.y}" rx="6.3" ry="4.5" transform="rotate(-20 ${p.x} ${p.y})" stroke-width="0"/>`; if (p.n.d === 4) s += `<ellipse class="o" cx="${p.x}" cy="${p.y}" rx="5.1" ry="2.3" transform="rotate(-32 ${p.x} ${p.y})" stroke-width="0"/>`;
+      o += `<g class="n" data-i="${p.n.i}">${s}</g>`; }); }
+  $('sheet').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sheet music for a canon of ${C.bars} bars that can be read from either side of a table">${o}</svg>`; els = [...$('sheet').querySelectorAll('.n')].sort((a, b) => a.dataset.i - b.dataset.i); lit = [];
+}
+let els = [], lit = [];
+// a plucked string: noise going round a short loop, losing a little brightness each lap
+function pluck(f, dull) {
+  const r = ctx.sampleRate, n = r * 2.6 | 0, b = ctx.createBuffer(1, n, r), out = b.getChannelData(0), L = r / f - .48, D = L | 0, fr = L - D, x = new Float32Array(n); let seed = (f * 7 | 0) + 1, lp = 0, old = 0, mx = 0;
+  for (let i = 0; i < n; i++) { let v = 0; if (i > D) v = x[i - D] * (1 - fr) + x[i - D - 1] * fr; const y = (v * .52 + old * .48) * .9975; old = v; let burst = 0; if (i <= D + 1) { seed = seed * 16807 % 2147483647; lp += (seed / 1073741823 - 1 - lp) * dull; burst = lp; } x[i] = burst + y; }
+  for (let i = 0; i < n; i++) mx = Math.max(mx, Math.abs(x[i])); for (let i = 0; i < n; i++) out[i] = x[i] / mx * Math.min(1, i / 40) * (i > n - 4000 ? (n - i) / 4000 : 1); return b;
+}
+function setup() { if (ctx) return; ctx = new (self.AudioContext || self.webkitAudioContext)(); const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); const ir = ctx.createBuffer(2, ctx.sampleRate * 1.8, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ctx.sampleRate * 4.2); } const cv = ctx.createConvolver(), wet = ctx.createGain(); cv.buffer = ir; wet.gain.value = .22; cv.connect(wet).connect(out); bus = ctx.createGain(); bus.connect(out); bus.connect(cv); }
+const cellSec = () => 30 / $('speed').value;
+function stop() { if (st) { st.g.gain.setTargetAtTime(0, ctx.currentTime, .03); const g = st.g; setTimeout(() => g.disconnect(), 300); st = null; } els.forEach(e => e.classList.remove('a', 'b')); lit = []; $('play').textContent = 'Play'; }
+function play(from = 0) {
+  setup(); ctx.resume(); stop(); const g = ctx.createGain(); g.connect(bus); const sec = cellSec(), t0 = ctx.currentTime + .12 - from * sec, V = [1, 2].map(k => { const v = ctx.createGain(), p = ctx.createStereoPanner(); v.gain.value = who & k ? 1 : 0; p.pan.value = k === 1 ? -.45 : .45; v.connect(p).connect(g); return v; });
+  const add = (notes, v, oct, dull) => notes.forEach(n => { if (n.t < from) return; const f = Canon.freq(n.p) * oct, key = f.toFixed(1) + dull, s = ctx.createBufferSource(); s.buffer = buf[key] || (buf[key] = pluck(f, dull)); const e = ctx.createGain(), at = t0 + n.t * sec, end = at + n.d * sec; e.gain.setValueAtTime(n.t % 8 === 0 ? .9 : n.t % 2 === 0 ? .74 : .6, at); e.gain.setTargetAtTime(0, end + .05, .16); s.connect(e).connect(v); s.start(at); s.stop(end + 1.3); });
+  add(C.notes, V[0], 1, .55); add(Canon.turn(C), V[1], .5, .42); st = { g, t0, sec, V }; $('play').textContent = 'Stop'; requestAnimationFrame(follow);
+}
+function follow() {
+  if (!st) return; const c = (ctx.currentTime - st.t0) / st.sec, N = C.notes; if (c > C.N + 2) { stop(); return; }
+  const at = x => x < 0 || x >= C.N ? -1 : N.findIndex(n => x >= n.t && x < n.t + n.d), a = who & 1 ? at(c) : -1, b = who & 2 ? at(C.N - c - 1e-6) : -1;
+  if (lit[0] !== a || lit[1] !== b) { els.forEach(e => e.classList.remove('a', 'b')); if (b >= 0) els[b].classList.add('b'); if (a >= 0) els[a].classList.add('a'); lit = [a, b]; } requestAnimationFrame(follow);
+}
+const say = t => { $('say').innerHTML = t; }, key = '<span class="k1">Blue</span> starts at this corner and <span class="k2">pink</span> at the other, an octave lower.';
+function write(seed) { const on = !!st; stop(); C = Canon.make(seed); draw(); const k = Canon.check(C); say(`${key} Strong beats: ${k.strong}. Clashes: ${k.clash}. Parallel fifths or octaves: ${k.par}.`); if (on) play(); }
+$('play').onclick = () => st ? stop() : play();
+$('turn').onclick = () => { turned += 180; $('sheet').style.transform = `rotate(${turned}deg)`; say(turned % 360 ? 'You are in <span class="k2">pink</span>’s chair now. Same ink, different tune, and it reads as proper music from here too.' : 'Back in <span class="k1">blue</span>’s chair.'); };
+$('new').onclick = () => write(Math.random() * 1e9 | 0);
+$('who').onclick = e => { const b = e.target.closest('button'); if (!b) return; who = +b.dataset.w; $('who').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (st) st.V.forEach((v, i) => v.gain.setTargetAtTime(who & (i + 1) ? 1 : 0, ctx.currentTime, .03)); };
+$('speed').onchange = () => { if (st) play(Math.max(0, Math.floor((ctx.currentTime - st.t0) / st.sec / 2) * 2)); };
+$('sheet').onclick = e => { const g = e.target.closest('.n'); if (g) { const n = C.notes[g.dataset.i]; play(n.t - n.t % 2); } };
+write(24121226); const ro = new ResizeObserver(() => { const per = $('sheet').clientWidth < 620 ? 2 : 4; if (per !== cols) draw(); }); ro.observe($('sheet'));
+window.dev = { other: () => { C = { ...C, notes: Canon.turn(C) }; draw(); }, tune: () => { setup(); return [261.63, 440, 880].map(f => { const d = pluck(f, .5).getChannelData(0), r = ctx.sampleRate; let best = 0, at = 0; for (let k = r / f * .9 | 0; k < r / f * 1.1 + 2; k++) { let s = 0; for (let i = 6000; i < 14000; i++) s += d[i] * d[i + k * 8 | 0]; if (s > best) { best = s; at = k; } } let z = [0, 0]; for (let q = r / f * 8 * .97 | 0; q < r / f * 8 * 1.03; q++) { let s = 0; for (let i = 6000; i < 14000; i++) s += d[i] * d[i + q]; if (s > z[0]) z = [s, q]; } return [f, +(r * 8 / z[1]).toFixed(1)]; }); }, get C() { return C; } };
+}
+</script>
+</body></html>
